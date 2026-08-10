@@ -93,71 +93,27 @@ export default function Landing() {
         </nav>
 
         {/* HERO */}
-        <section style={{ minHeight: '90vh', display: 'flex', alignItems: 'center', padding: '4rem 3rem', gap: '4rem', maxWidth: 1200, margin: '0 auto' }}>
-          <div style={{ flex: 1 }}>
+        <section style={{ minHeight: '90vh', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '4rem 3rem', maxWidth: 1200, margin: '0 auto' }}>
+          <div style={{ maxWidth: 600, textAlign: 'center' }}>
             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(0,245,196,0.08)', border: '1px solid rgba(0,245,196,0.2)', borderRadius: 100, padding: '0.35rem 1rem', fontSize: '0.78rem', color: '#00f5c4', marginBottom: '1.75rem', letterSpacing: '0.05em', textTransform: 'uppercase' }}>
               <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#00f5c4', display: 'inline-block' }} />
               Live & Secure Banking
             </div>
-            <h1 style={{ fontFamily: 'Syne, sans-serif', fontSize: 'clamp(2.5rem,5vw,4rem)', fontWeight: 800, lineHeight: 1.1, letterSpacing: '-1.5px', marginBottom: '1.25rem' }}>
-              Bank Smarter.<br />
-              <span style={{ background: 'linear-gradient(135deg,#00f5c4,#7b6ef6)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>Move Money</span><br />
-              Instantly.
+            <h1 style={{ fontFamily: 'Syne, sans-serif', fontSize: 'clamp(3rem,7vw,5.5rem)', fontWeight: 800, lineHeight: 1.05, letterSpacing: '-2px', marginBottom: '1.25rem' }}>
+              <span style={{ background: 'linear-gradient(135deg,#00f5c4,#7b6ef6)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}>NexVault.</span>
             </h1>
-            <p style={{ fontSize: '1.1rem', color: 'rgba(232,234,240,0.45)', lineHeight: 1.7, maxWidth: 480, marginBottom: '2.5rem', fontWeight: 300 }}>
+            <p style={{ fontSize: '1.1rem', color: 'rgba(232,234,240,0.45)', lineHeight: 1.7, maxWidth: 480, margin: '0 auto 2.5rem', fontWeight: 300 }}>
               NexVault gives you a powerful digital banking experience — transfers, real-time balance tracking, and an AI assistant ready to help 24/7.
             </p>
-            <div style={{ display: 'flex', gap: '1rem' }}>
+            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center' }}>
               <button onClick={() => navigate('/register')} style={{ padding: '0.85rem 2rem', borderRadius: 10, background: '#00f5c4', border: 'none', color: '#03050f', fontFamily: 'DM Sans, sans-serif', fontSize: '1rem', fontWeight: 500, cursor: 'pointer' }}>Open Account</button>
               <button onClick={() => navigate('/login')} style={{ padding: '0.85rem 2rem', borderRadius: 10, background: 'transparent', color: '#e8eaf0', border: '1px solid rgba(255,255,255,0.08)', fontFamily: 'DM Sans, sans-serif', fontSize: '1rem', cursor: 'pointer' }}>Log In</button>
-            </div>
-            <div style={{ display: 'flex', gap: '2.5rem', marginTop: '3rem', paddingTop: '2rem', borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-              {[['₹2.4B+','Transferred'],['50K+','Active Users'],['99.9%','Uptime']].map(([v,l]) => (
-                <div key={l}>
-                  <div style={{ fontFamily: 'Syne, sans-serif', fontSize: '1.75rem', fontWeight: 700 }}>{v}</div>
-                  <div style={{ fontSize: '0.8rem', color: 'rgba(232,234,240,0.45)', marginTop: '0.2rem' }}>{l}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* RIGHT CARDS */}
-          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '1.25rem', alignItems: 'flex-end' }}>
-            {/* Account Card */}
-            <div style={{ width: 340, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 20, padding: '1.75rem', backdropFilter: 'blur(20px)', transform: 'perspective(800px) rotateY(-8deg) rotateX(4deg)', position: 'relative', overflow: 'hidden' }}>
-              <div style={{ width: 36, height: 28, background: 'linear-gradient(135deg,#f0c040,#c8922a)', borderRadius: 5, marginBottom: '1.25rem' }} />
-              <div style={{ fontFamily: 'Syne, sans-serif', fontSize: '1rem', letterSpacing: '0.18em', color: 'rgba(232,234,240,0.45)', marginBottom: '1.5rem' }}>4829 •••• •••• 7741</div>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
-                <div style={{ fontFamily: 'Syne, sans-serif', fontWeight: 700, fontSize: '1.05rem' }}>Arka Patra</div>
-                <div style={{ fontSize: '0.72rem', padding: '0.25rem 0.65rem', borderRadius: 100, background: 'rgba(0,245,196,0.12)', color: '#00f5c4', border: '1px solid rgba(0,245,196,0.25)' }}>● ACTIVE</div>
-              </div>
-            </div>
-            {/* Balance */}
-            <div style={{ width: 340, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 16, padding: '1.25rem 1.5rem', backdropFilter: 'blur(20px)', transform: 'perspective(800px) rotateY(-8deg)' }}>
-              <div style={{ fontSize: '0.78rem', color: 'rgba(232,234,240,0.45)', marginBottom: '0.4rem' }}>Total Balance</div>
-              <div style={{ fontFamily: 'Syne, sans-serif', fontSize: '1.8rem', fontWeight: 800, letterSpacing: '-1px' }}>₹1,24,580.00</div>
-              <div style={{ fontSize: '0.8rem', color: '#00f5c4', marginTop: '0.3rem' }}>↑ +₹3,200 this week</div>
-            </div>
-            {/* Transactions */}
-            <div style={{ width: 340, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 16, padding: '1.25rem 1.5rem', backdropFilter: 'blur(20px)', transform: 'perspective(800px) rotateY(-8deg)' }}>
-              <div style={{ fontSize: '0.78rem', color: 'rgba(232,234,240,0.45)', marginBottom: '0.85rem' }}>Recent Transactions</div>
-              {[
-                { label: 'Transfer Received', amt: '+₹5,000', cr: true },
-                { label: 'Sent to Rahul', amt: '−₹1,800', cr: false },
-                { label: 'Razorpay Top-up', amt: '+₹10,000', cr: true },
-              ].map((tx, i) => (
-                <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '0.5rem 0', borderBottom: i < 2 ? '1px solid rgba(255,255,255,0.08)' : 'none' }}>
-                  <div style={{ width: 8, height: 8, borderRadius: '50%', background: tx.cr ? '#00f5c4' : '#f06060', flexShrink: 0 }} />
-                  <div style={{ fontSize: '0.85rem', flex: 1 }}>{tx.label}</div>
-                  <div style={{ fontFamily: 'Syne, sans-serif', fontSize: '0.88rem', fontWeight: 700, color: tx.cr ? '#00f5c4' : '#f06060' }}>{tx.amt}</div>
-                </div>
-              ))}
             </div>
           </div>
         </section>
 
         {/* FEATURES */}
-        <section style={{ maxWidth: 1200, margin: '0 auto', padding: '5rem 3rem' }}>
+        <section style={{ maxWidth: 1200, margin: '0 auto', padding: '5rem 3rem 6rem' }}>
           <div style={{ fontSize: '0.78rem', color: '#00f5c4', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: '1rem' }}>Why NexVault</div>
           <h2 style={{ fontFamily: 'Syne, sans-serif', fontSize: '2.5rem', fontWeight: 800, letterSpacing: '-1px', marginBottom: '3.5rem', maxWidth: 500, lineHeight: 1.15 }}>Everything you need. Nothing you don't.</h2>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: '1.25rem' }}>
@@ -175,15 +131,6 @@ export default function Landing() {
                 <div style={{ fontSize: '0.875rem', color: 'rgba(232,234,240,0.45)', lineHeight: 1.65 }}>{desc}</div>
               </div>
             ))}
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section style={{ maxWidth: 1200, margin: '0 auto', padding: '3rem 3rem 6rem' }}>
-          <div style={{ background: 'linear-gradient(135deg,rgba(0,245,196,0.08),rgba(123,110,246,0.08))', border: '1px solid rgba(0,245,196,0.15)', borderRadius: 24, padding: '4rem', textAlign: 'center' }}>
-            <h2 style={{ fontFamily: 'Syne, sans-serif', fontSize: '2.5rem', fontWeight: 800, letterSpacing: '-1px', marginBottom: '1rem' }}>Ready to move money<br />at the speed of light?</h2>
-            <p style={{ color: 'rgba(232,234,240,0.45)', fontSize: '1.05rem', marginBottom: '2rem' }}>Create your account in seconds. No paperwork. No waiting.</p>
-            <button onClick={() => navigate('/register')} style={{ padding: '0.85rem 2rem', borderRadius: 10, background: '#00f5c4', border: 'none', color: '#03050f', fontFamily: 'DM Sans, sans-serif', fontSize: '1rem', fontWeight: 500, cursor: 'pointer' }}>Create Free Account</button>
           </div>
         </section>
       </div>
