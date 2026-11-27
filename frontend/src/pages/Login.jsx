@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
-import * as THREE from 'three'
+//import * as THREE from 'three'
 import axios from 'axios'
 
 export default function Login() {
@@ -11,62 +11,7 @@ export default function Login() {
   const [loading, setLoading] = useState(false)
 
   useEffect(() => {
-    const canvas = canvasRef.current
-    const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true })
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
-    renderer.setSize(window.innerWidth, window.innerHeight)
-
-    const scene = new THREE.Scene()
-    const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000)
-    camera.position.z = 30
-
-    const count = 1800
-    const geo = new THREE.BufferGeometry()
-    const pos = new Float32Array(count * 3)
-    const col = new Float32Array(count * 3)
-    for (let i = 0; i < count; i++) {
-      pos[i * 3] = (Math.random() - 0.5) * 120
-      pos[i * 3 + 1] = (Math.random() - 0.5) * 120
-      pos[i * 3 + 2] = (Math.random() - 0.5) * 80
-      const t = Math.random()
-      if (t < 0.6) { col[i*3]=0; col[i*3+1]=0.96; col[i*3+2]=0.77 }
-      else { col[i*3]=0.48; col[i*3+1]=0.43; col[i*3+2]=0.96 }
-    }
-    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3))
-    geo.setAttribute('color', new THREE.BufferAttribute(col, 3))
-    const mat = new THREE.PointsMaterial({ size: 0.18, vertexColors: true, transparent: true, opacity: 0.6 })
-    const points = new THREE.Points(geo, mat)
-    scene.add(points)
-
-    let mouse = { x: 0, y: 0 }
-    const onMouseMove = e => {
-      mouse.x = (e.clientX / window.innerWidth - 0.5) * 2
-      mouse.y = -(e.clientY / window.innerHeight - 0.5) * 2
-    }
-    window.addEventListener('mousemove', onMouseMove)
-    const onResize = () => {
-      camera.aspect = window.innerWidth / window.innerHeight
-      camera.updateProjectionMatrix()
-      renderer.setSize(window.innerWidth, window.innerHeight)
-    }
-    window.addEventListener('resize', onResize)
-
-    let t = 0, animId
-    const animate = () => {
-      animId = requestAnimationFrame(animate)
-      t += 0.003
-      points.rotation.y = t * 0.08 + mouse.x * 0.05
-      points.rotation.x = mouse.y * 0.03
-      renderer.render(scene, camera)
-    }
-    animate()
-
-    return () => {
-      cancelAnimationFrame(animId)
-      window.removeEventListener('mousemove', onMouseMove)
-      window.removeEventListener('resize', onResize)
-      renderer.dispose()
-    }
+    
   }, [])
 
   const handleChange = e => {
@@ -96,7 +41,7 @@ export default function Login() {
 
   return (
     <div style={{ background: '#03050f', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: "'DM Sans', sans-serif", position: 'relative', overflow: 'hidden' }}>
-      <canvas ref={canvasRef} style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', zIndex: 0, pointerEvents: 'none' }} />
+     
 
       {/* CARD */}
       <div style={{ position: 'relative', zIndex: 2, width: '100%', maxWidth: 420, padding: '0 1.5rem' }}>
